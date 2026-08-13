@@ -1,0 +1,285 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b0f0e;
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Top Bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid #1a2e22;
+}
+
+.app-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4ade80;
+    letter-spacing: 1px;
+}
+
+.status-indicators {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+}
+
+.status-item span {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+/* Main Content Container */
+.main-container {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Left Panel */
+.left-panel {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.data-card {
+    background: rgba(15, 23, 18, 0.9);
+    border: 1px solid #1a3825;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.data-item {
+    font-size: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.data-item.danger { color: #ef4444; }
+.data-item.safe { color: #4ade80; }
+
+.warning-box {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    color: #f87171;
+    font-weight: bold;
+    text-align: center;
+}
+
+.camera-btn {
+    background: linear-gradient(135deg, #1b3a26, #0f2216);
+    border: 1px solid #22c55e;
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.camera-btn:hover {
+    background: #22c55e;
+    color: #000;
+}
+
+/* --- RADAR & LORI LAKARAN --- */
+.radar-container {
+    position: relative;
+    width: 480px;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Lori Versi Lakaran di Tengah */
+.truck-sketch {
+    width: 85px;
+    height: 210px;
+    background: linear-gradient(to bottom, #1e2b22, #121c15);
+    border: 2px solid #32543d;
+    border-radius: 18px 18px 10px 10px;
+    position: relative;
+    z-index: 2;
+    box-shadow: inset 0 0 10px rgba(0,255,100,0.15);
+}
+
+.truck-sketch::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    height: 42px;
+    background: #2a3d30;
+    border-radius: 12px 12px 4px 4px;
+    border-bottom: 1px solid #3f664e;
+}
+
+.truck-sketch::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    border-left: 2px dashed #284232;
+    border-right: 2px dashed #284232;
+}
+
+/* Kotak Zon Melingkar */
+.zone-ring {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zone-box {
+    position: absolute;
+    width: 75px;
+    height: 45px;
+    border: 2px solid #22c55e;
+    background: rgba(10, 20, 14, 0.85);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #4ade80;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+}
+
+.zone-box.danger {
+    border-color: #ef4444;
+    background: rgba(40, 15, 15, 0.9);
+    color: #ef4444;
+    box-shadow: 0 0 15px #ef4444;
+}
+
+/* Kedudukan 6 Zon Mengelilingi Lori */
+.z-f  { top: 5px; left: 50%; transform: translateX(-50%); }
+.z-rf { top: 85px; right: 25px; }
+.z-rb { bottom: 85px; right: 25px; }
+.z-b  { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.z-lb { bottom: 85px; left: 25px; }
+.z-lf { top: 85px; left: 25px; }
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    background: #050807;
+    border-top: 1px solid #1a2e22;
+    padding: 12px 0;
+}
+
+.nav-item {
+    text-align: center;
+    color: #6b7280;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-item.active {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE (Skrin Telefon / Kecil)
+   ================================---------- */
+@media screen and (max-width: 768px) {
+    body {
+        overflow: auto; /* Membenarkan skrol ke bawah jika skrin kecil */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* Ubah susunan kontena utama jadi menegak (atas ke bawah) */
+    .main-container {
+        flex-direction: column;
+        padding: 10px;
+        gap: 20px;
+    }
+
+    /* Lebar panel kiri ikut penuh skrin telefon */
+    .left-panel {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* Kecilkan sedikit saiz kotak radar supaya muat skrin telefon */
+    .radar-container {
+        width: 340px;
+        height: 340px;
+        transform: scale(0.85); /* Skala turunkan sedikit paparan radar */
+        margin: -20px 0;
+    }
+
+    /* Sesuaikan saiz zon keliling lori untuk radar yang dikecilkan */
+    .zone-ring {
+        width: 320px;
+        height: 320px;
+    }
+
+    .zone-box {
+        width: 65px;
+        height: 40px;
+        font-size: 11px;
+    }
+
+    /* Laraskan kedudukan kotak zon agar tidak senget di skrin kecil */
+    .z-f  { top: 0px; }
+    .z-rf { top: 65px; right: 10px; }
+    .z-rb { bottom: 65px; right: 10px; }
+    .z-b  { bottom: 0px; }
+    .z-lb { bottom: 65px; left: 10px; }
+    .z-lf { top: 65px; left: 10px; }
+
+    /* Top bar lebih kemas di telefon */
+    .top-bar {
+        padding: 10px 15px;
+    }
+    
+    .app-title {
+        font-size: 14px;
+    }
+
+    .status-indicators {
+        gap: 15px;
+        font-size: 11px;
+    }
+}

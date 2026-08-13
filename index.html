@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSDS Lori v1.0</title>
+    <!-- MQTT Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4ade80">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="app-title">BSDS LORI v1.0</div>
+        <div class="status-indicators">
+            <div class="status-item">GPS: <span id="gps-status">Connected</span></div>
+            <div class="status-item">Cloud: <span id="cloud-status" style="color: #f59e0b;">Connecting...</span></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="data-card">
+                <div class="data-item safe" id="text-f">HADAPAN (F): -</div>
+                <div class="data-item safe" id="text-rf">KANAN DEPAN (RF): -</div>
+                <div class="data-item safe" id="text-rb">KANAN BELAKANG (RB): -</div>
+                <div class="data-item safe" id="text-lf">KIRI DEPAN (LF): -</div>
+                <div class="data-item safe" id="text-lb">KIRI BELAKANG (LB): -</div>
+                <div class="data-item safe" id="text-b">BELAKANG (B): -</div>
+            </div>
+
+            <div class="warning-box" id="warning-box-text">
+                ✅ STATUS: MENUNGGU DATA SIMULASI...
+            </div>
+
+            <!-- Butang Refresh Tambahan di Sini -->
+            <button class="camera-btn" onclick="manualRefresh()" style="background: linear-gradient(135deg, #1e3a8a, #1e1b4b); border-color: #3b82f6;">
+                🔄 REFRESH DATA
+            </button>
+
+            <button class="camera-btn" onclick="toggleCamera()">
+                📷 PAPARAN KAMERA
+            </button>
+        </div>
+
+        <div class="radar-container">
+            <div class="zone-ring">
+                <div class="zone-box z-f" id="badge-f">F</div>
+                <div class="zone-box z-rf" id="badge-rf">RF</div>
+                <div class="zone-box z-rb" id="badge-rb">RB</div>
+                <div class="zone-box z-b" id="badge-b">B</div>
+                <div class="zone-box z-lb" id="badge-lb">LB</div>
+                <div class="zone-box z-lf" id="badge-lf">LF</div>
+            </div>
+            <div class="truck-sketch"></div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab(this)">📍 STATUS</div>
+        <div class="nav-item" onclick="switchTab(this)">📜 SEJARAH</div>
+        <div class="nav-item" onclick="switchTab(this)">⚙️ TETAPAN</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "BSDS Lori Dashboard",
+  "short_name": "BSDS Lori",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b0f0e",
+  "theme_color": "#4ade80",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
